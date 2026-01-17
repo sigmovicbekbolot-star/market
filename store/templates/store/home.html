@@ -1,0 +1,40 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<div class="row mb-3">
+  <div class="col-md-8">
+    <form method="get" class="d-flex">
+      <input class="form-control me-2" name="q" placeholder="Поиск..." value="{{ request.GET.q }}">
+      <select class="form-select me-2" name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}
+        <option value="{{ c.id }}" {% if request.GET.category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-primary">Найти</button>
+    </form>
+  </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+  {% for product in products %}
+  <div class="col">
+    <div class="card h-100 shadow-sm border-0">
+      <a href="{% url 'product_detail' product.id %}">
+        <img src="{{ product.image.url }}" class="card-img-top img-fluid" style="height:180px; object-fit:cover;" alt="{{ product.name }}">
+      </a>
+      <div class="card-body p-2 d-flex flex-column">
+        <h6 class="card-title mb-1">
+          <a href="{% url 'product_detail' product.id %}" class="text-decoration-none text-dark">
+            {{ product.name }}
+          </a>
+        </h6>
+        <p class="mb-1 text-success fw-bold">{{ product.price }} ₽</p>
+        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-dark btn-sm mt-auto">В корзину</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

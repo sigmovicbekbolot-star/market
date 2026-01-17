@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+    <h1>Your Cart</h1>
+    <ul>
+        {% for item in items %}
+            <li>{{ item.quantity }} x {{ item.product.name }} — {{ item.total_price }} сом</li>
+        {% empty %}
+            <li>Cart is empty</li>
+        {% endfor %}
+    </ul>
+    <h3>Total: {{ total }} сом</h3>
+    <a href="{% url 'checkout' %}">Checkout</a>
+</body>
+</html>

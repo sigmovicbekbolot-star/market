@@ -1,0 +1,21 @@
+<h1>Каталог продуктов</h1>
+<ul>
+{% for product in products %}
+    <li>
+        <a href="{% url 'product_detail' product.id %}">
+            {{ product.name }} — {{ product.price }} сом
+            {% if product.image %}
+                <br><img src="{{ product.image.url }}" width="100">
+            {% endif %}
+        </a>
+        {% if product.category.battery_capacity %}
+            <p>Аккумулятор: {{ product.category.battery_capacity }}</p>
+        {% endif %}
+        {% if product.category.year %}
+            <p>Год: {{ product.category.year }}</p>
+        {% endif %}
+    </li>
+{% empty %}
+    <li>Продукт жок</li>
+{% endfor %}
+</ul>
